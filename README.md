@@ -32,7 +32,7 @@ references and assets, into `.claude/skills/` for Claude Code or
 
 ## Skills
 
-26 skills. Install any of them with `npx skills add av/skills --skill <name>`.
+27 skills. Install any of them with `npx skills add av/skills --skill <name>`.
 
 ### Orchestration & autonomous work
 
@@ -107,3 +107,9 @@ references and assets, into `.claude/skills/` for Claude Code or
 <img src="./assets/logos/tinygrad.svg" width="26" align="top" alt="">&nbsp;**[tinygrad](./tinygrad)** — Deep learning framework development with tinygrad - a minimal tensor library with autograd, JIT compilation, and multi-device support.
 
 <img src="./assets/logos/turso-db.svg" width="26" align="top" alt="">&nbsp;**[turso-db](./turso-db)** — Install, configure, and work with Turso DB — an in-process SQLite-compatible relational database engine written in Rust.
+
+<br>
+
+### Other
+
+**[prime](./prime)** — Use when the user asks you to prime yourself, think through the approach before starting, or consider how a particular expert would tackle the task.
