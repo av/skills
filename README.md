@@ -32,7 +32,7 @@ references and assets, into `.claude/skills/` for Claude Code or
 
 ## Skills
 
-27 skills. Install any of them with `npx skills add av/skills --skill <name>`.
+28 skills. Install any of them with `npx skills add av/skills --skill <name>`.
 
 ### Orchestration & autonomous work
 
@@ -99,6 +99,8 @@ references and assets, into `.claude/skills/` for Claude Code or
 <img src="./assets/logos/improve-skill.svg" width="26" align="top" alt="">&nbsp;**[improve-skill](./improve-skill)** — Improve an existing agent SKILL.md through one gated cycle: select the target (default this skill), snapshot the committed baseline, diagnose against skill-design-principles plus four…
 
 <img src="./assets/logos/superclaude.svg" width="26" align="top" alt="">&nbsp;**[superclaude](./superclaude)** — Configure and operate the Claude Code harness for large codebases.
+
+<img src="./assets/logos/roast-me.svg" width="26" align="top" alt="">&nbsp;**[roast-me](./roast-me)** — Roast the user's prompting and agent instructions with receipts from their own past coding-agent sessions, then hand back fixes they can paste.
 
 <br>
 

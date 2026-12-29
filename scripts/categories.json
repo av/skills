@@ -32,7 +32,8 @@
     "discipline",
     "prime",
     "improve-skill",
-    "superclaude"
+    "superclaude",
+    "roast-me"
   ],
   "Frameworks & tools": [
     "preact-buildless-frontend",
