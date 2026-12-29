@@ -42,6 +42,23 @@ function stats(file) {
   return s;
 }
 
+function prompts(file) {
+  const { id, messages } = load(file);
+  const rows = [];
+  let turn = 0;
+  for (const m of messages) {
+    for (const b of blocks(m.content)) {
+      if (b.type === "text" && b.text?.trim()) {
+        turn++;
+        if (m.role === "user" && !META.test(b.text)) {
+          rows.push([id, turn, b.text.trim().split(/\s+/).length, oneLine(b.text, 600)].join("\t"));
+        }
+      } else if (b.type === "tool_use") turn++;
+    }
+  }
+  return rows;
+}
+
 function show(file, max) {
   const { id, model, messages } = load(file);
   const out = [`# ${id} (${model})`];
@@ -72,10 +89,13 @@ if (mode === "stats" && args.length) {
     const s = stats(f);
     console.log([s.id, s.model, s.human, s.meta, s.tools, s.errors, s.first].join("\t"));
   }
+} else if (mode === "prompts" && args.length) {
+  console.log(["session", "turn", "words", "text"].join("\t"));
+  for (const f of args) for (const row of prompts(f)) console.log(row);
 } else if (mode === "show" && args[0]) {
   const i = args.indexOf("--max");
   console.log(show(args[0], i >= 0 ? Number(args[i + 1]) : 400));
 } else {
-  console.error("usage: trajectory.mjs stats <session.json>...\n       trajectory.mjs show <session.json> [--max N]");
+  console.error("usage: trajectory.mjs stats <session.json>...\n       trajectory.mjs prompts <session.json>...\n       trajectory.mjs show <session.json> [--max N]");
   process.exit(2);
 }
